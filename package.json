@@ -1,0 +1,59 @@
+{
+	"author": {
+		"name": "Baptiste Pillot",
+		"email": "baptiste@pillot.fr"
+	},
+	"dependencies": {
+		"@itrocks/build": "latest",
+		"@itrocks/core-transformers": "latest",
+		"@itrocks/form-controls": "latest",
+		"@itrocks/precision": "latest",
+		"@itrocks/template": "latest",
+		"@itrocks/transformer": "latest",
+		"@itrocks/translate": "latest"
+	},
+	"description": "Property decorators display dates and durations in the reader's language",
+	"devDependencies": {
+		"typescript": "^7.0"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"exports": {
+		".": "./cjs/time-format.js",
+		"./build.js": "./build.js"
+	},
+	"files": [
+		"LICENSE",
+		"README.md",
+		"build.js",
+		"cjs",
+		"duration.js",
+		"interval.js",
+		"!*.map"
+	],
+	"homepage": "https://it.rocks",
+	"keywords": [
+		"backend",
+		"date",
+		"decorator",
+		"duration",
+		"formatting",
+		"front-end",
+		"it.rocks",
+		"localisation",
+		"time"
+	],
+	"license": "ISC",
+	"name": "@itrocks/time-format",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/itrocks-ts/time-format.git"
+	},
+	"scripts": {
+		"build": "tsc && npm run build:front",
+		"build:front": "tsc -p src/front/tsconfig.json",
+		"test": "npm run build && node --test --test-isolation=none test/*.test.js"
+	},
+	"version": "0.0.1"
+}
