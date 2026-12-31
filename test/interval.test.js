@@ -1,10 +1,10 @@
 const { formControl }  = require('@itrocks/form-controls')
 const { DateFormat }   = require('@itrocks/time-format')
+const { startInput }   = require('@itrocks/time-format')
+const { timeInput }    = require('@itrocks/time-format')
 const { timeInterval } = require('@itrocks/time-format')
 const assert           = require('node:assert/strict')
 const test             = require('node:test')
-const { startInput }   = require('../cjs/front/interval')
-const { timeInput }    = require('../cjs/front/interval')
 
 test('a live preview uses the same prefix as the other fields in its form', async () =>
 {

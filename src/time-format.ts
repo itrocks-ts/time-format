@@ -16,7 +16,7 @@ import { durationText }           from './front/duration'
 import type { Style }             from './front/duration'
 import { timeInput }              from './front/interval'
 
-export { minuteOfDay, timeInterval } from './front/interval'
+export { minuteOfDay, startInput, timeInput, timeInterval } from './front/interval'
 
 type Preview = { duration: string, start: string }
 

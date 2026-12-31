@@ -93,6 +93,31 @@ date, moving to the next day only for an earlier time. It returns `{ duration, s
 the complete stop date, or `undefined` for invalid dates or a nonexistent local stop time.
 `minuteOfDay(date)` returns the number of clock minutes since midnight, or `undefined` for a missing date.
 
+`startInput(value, format)` reads a numeric date and time, for example `2026-12-30 09:15` with `yyyy-MM-dd`.
+It returns a local date or `undefined` for invalid input. `timeInput(value)` reads `HH:mm` on 1 January 1970,
+returns `undefined` for empty input and an invalid date for any other format.
+
+### Browser modules
+
+Import the interval functions from `@itrocks/time-format/interval.js` and
+`durationText(minutes, language, style?)` from `@itrocks/time-format/duration.js`.
+The latter formats a duration in the supplied language and defaults to the compact style.
+
+```ts
+import { durationText } from '@itrocks/time-format/duration.js'
+import { startInput }   from '@itrocks/time-format/interval.js'
+import { timeInput }    from '@itrocks/time-format/interval.js'
+import { timeInterval } from '@itrocks/time-format/interval.js'
+
+const start    = startInput('2026-12-30 23:30', 'yyyy-MM-dd')
+const time     = timeInput('00:15')
+const interval = start && time && timeInterval(start, time)
+
+if (interval) {
+	console.log(durationText(interval.duration, 'fr-FR')) // 45min
+}
+```
+
 ## Custom forms in it.rocks
 
 The preview uses [build](https://github.com/itrocks-ts/build) to handle fields inserted after page load.
